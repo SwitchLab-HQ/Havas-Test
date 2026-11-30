@@ -141,6 +141,8 @@
   <script src="../../shared.js"></script>
   <script>
     var COLS = 7, ROWS = 6;
+    // "Sam starts!" but "You start!": a player named You takes the plain verb.
+    function says(name, verb) { return name + (/^you$/i.test(name.trim()) ? ' ' + verb : ' ' + verb + 's') + '!'; }
     var Y = 1, R = 2;                       // Yellow always starts
     var IMG = { 1: 'assets/token-yellow.webp', 2: 'assets/token-red.webp' };
     var CPU = 'Computer';
@@ -220,7 +222,7 @@
       var c = document.getElementById('next'); clear(c);
       c.appendChild(el('div', 'hg-pill', matchLabel(mi)));
       c.appendChild(versus(yellow, red));
-      c.appendChild(el('div', 'shout', (yellow === CPU ? 'The computer' : yellow) + ' starts!'));
+      c.appendChild(el('div', 'shout', (yellow === CPU ? 'The computer starts!' : says(yellow, 'start'))));
       c.appendChild(el('div', 'note', red === CPU ? 'Beat the computer for up to 100 pts' : 'Put the phone flat between you'));
       c.appendChild(btn('Play', 'hg-btn-primary', startMatch));
       screen('next');
@@ -420,7 +422,7 @@
         c.appendChild(el('div', 'shout xl', 'Draw!'));
         c.appendChild(el('div', 'note', 'Play it again. Colours swap:'));
         c.appendChild(versus(yellow, red));
-        c.appendChild(el('div', 'shout', (yellow === CPU ? 'The computer' : yellow) + ' starts!'));
+        c.appendChild(el('div', 'shout', (yellow === CPU ? 'The computer starts!' : says(yellow, 'start'))));
         c.appendChild(btn('Replay', 'hg-btn-primary', startMatch));
         screen('won');
       }, 1200);
@@ -470,7 +472,7 @@
       var last = mi === matches.length - 1;
       var c = document.getElementById('won'); clear(c);
       if (w !== CPU) HG.confetti();
-      c.appendChild(el('div', 'shout xl', w === CPU ? 'Computer wins!' : w + ' wins!'));
+      c.appendChild(el('div', 'shout xl', w === CPU ? 'Computer wins!' : says(w, 'win')));
       var sc = el('div', 'scores');
       [w, l].forEach(function (n) {
         if (n === CPU) return;

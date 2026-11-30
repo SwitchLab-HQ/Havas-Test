@@ -4,7 +4,7 @@
   <script src="../gate.js"></script>  <!-- staging password page: remove for the client environment -->
   <script>
     // Served at /roll-dice: without the trailing slash, relative asset paths would resolve from the site root.
-    if (/\/roll-dice$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
+    if (/\/roll-dice$/.test(location.pathname)) location.replace(location.pathname.replace(/^[\/\\]+/, '/') + '/' + location.search + location.hash);   // leading slashes collapsed: never a //host URL
   </script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

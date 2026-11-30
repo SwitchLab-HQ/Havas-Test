@@ -525,7 +525,7 @@
     // ── K5 · Locking in the answers (≈ 2.5 s, tap skips) ──
     function cards(revealUnsolved) {
       var row = el('div', 'cards');
-      [['what', 'With what'], ['where', 'Where'], ['who', 'Who']].forEach(function (p) {
+      [['who', 'Who'], ['where', 'Where'], ['what', 'With what']].forEach(function (p) {
         var k = p[0], item = caseItems[k], card = el('div', 'card');
         card.appendChild(el('div', 'card-lbl', p[1]));
         var inner = el('div', 'card-in');
