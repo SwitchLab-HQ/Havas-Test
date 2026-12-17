@@ -16,10 +16,10 @@ var HG = (function () {
   var MAX_TOTAL = 9999;
 
   var GAMES = {
-    cluedo:    { name: 'Cluedo',    path: 'games/cluedo/' },
-    connect4:  { name: 'Connect 4', path: 'games/connect4/' },
-    twister:   { name: 'Twister',   path: 'games/twister/' },
-    operation: { name: 'Operation', path: 'games/operation/' }
+    cluedo:    { name: 'Cluedo',    path: 'games/cluedo/index.html' },
+    connect4:  { name: 'Connect 4', path: 'games/connect4/index.html' },
+    twister:   { name: 'Twister',   path: 'games/twister/index.html' },
+    operation: { name: 'Operation', path: 'games/operation/index.html' }
   };
 
   function sGet(store, key, fallback) {
@@ -219,9 +219,12 @@ var HG = (function () {
   }
 
   // ── Device ───────────────────────────────────────────────
+  // The touch check is only for iPads, which report a Mac user agent ("Macintosh") since iPadOS 13.
+  // Touchscreen Windows / ChromeOS / Linux PCs also have maxTouchPoints > 1: they stay on the desktop page.
   function isMobile() {
-    return /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
-      || navigator.maxTouchPoints > 1;
+    var ua = navigator.userAgent;
+    return /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua)
+      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   }
 
   // ── Utils ────────────────────────────────────────────────

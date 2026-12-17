@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // Nestlé serves folders without a trailing slash (/cpwhasbro, /cpwhasbro/roll-dice) and redirects the slash version away,
+    // so relative paths would resolve one level too high. A <base> pointing inside the folder fixes every relative URL.
+    (function (p) {
+      if (/(\/|\.[a-z0-9]+)$/i.test(p)) return;   // already a folder or a file: nothing to do
+      var b = document.createElement('base');
+      b.href = p.replace(/^[\/\\]+/, '/') + '/';   // leading slashes collapsed: never a //host URL
+      document.head.appendChild(b);
+    })(location.pathname);
+  </script>
   <script src="gate.js"></script>  <!-- staging password page: remove for the client environment -->
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KTRVRJ5D');</script>
+  })(window,document,'script','dataLayer','GTM-MDD3ZHDQ');</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
@@ -196,7 +206,7 @@
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTRVRJ5D"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDD3ZHDQ"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
